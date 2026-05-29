@@ -1,0 +1,712 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Sierra Bonita</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Custom CSS -->
+    <link href="css/main.css" rel="stylesheet" type="text/css" />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        overflow: hidden;
+        background: #05070b;
+        font-family: "Inter", sans-serif;
+      }
+
+      /* =========================================
+     HERO
+  ========================================= */
+
+      .hero {
+        position: relative;
+        width: 100%;
+        height: 100vh;
+        overflow: hidden;
+        background: black;
+      }
+
+      /* =========================================
+     CITY LAYER
+  ========================================= */
+
+      .city-layer {
+        position: absolute;
+        inset: 0;
+
+        background-image: url("assets/img/ciudad.png");
+        background-size: cover;
+        background-position: center;
+
+        filter: grayscale(100%) brightness(0.42) contrast(1.05) saturate(0.7)
+          blur(1px);
+
+        transform: scale(1.08);
+      }
+
+      .loaded .city-layer {
+        animation:
+          cityFade 16s ease forwards,
+          slowMove 18s ease-in-out infinite alternate;
+      }
+
+      /* =========================================
+     NATURE LAYER
+  ========================================= */
+
+      .nature-layer {
+        position: absolute;
+        inset: 0;
+
+        background-image: url("assets/img/principal.png");
+        background-size: cover;
+        background-position: center;
+
+        opacity: 0;
+
+        filter: saturate(1.2) brightness(0.85) contrast(1.05);
+
+        transform: scale(1.12);
+      }
+
+      .loaded .nature-layer {
+        animation:
+          natureReveal 16s ease forwards,
+          breathing 8s ease-in-out infinite alternate;
+      }
+
+      /* =========================================
+     DARK ATMOSPHERE
+  ========================================= */
+
+      .dark-overlay {
+        position: absolute;
+        inset: 0;
+
+        background: radial-gradient(
+          circle at center,
+          rgba(0, 0, 0, 0.05),
+          rgba(0, 0, 0, 0.42)
+        );
+
+        z-index: 3;
+      }
+
+      /* =========================================
+     LIGHT BLOOM
+  ========================================= */
+
+      .light-overlay {
+        position: absolute;
+        inset: 0;
+
+        background: radial-gradient(
+          circle at center,
+          rgba(255, 210, 120, 0.55),
+          transparent 45%
+        );
+
+        mix-blend-mode: screen;
+
+        opacity: 0;
+
+        z-index: 4;
+      }
+
+      .loaded .light-overlay {
+        animation: lightRise 16s ease forwards;
+      }
+
+      /* =========================================
+     GRAIN
+  ========================================= */
+
+      .grain {
+        position: absolute;
+        inset: -200%;
+
+        background-image: url("https://grainy-gradients.vercel.app/noise.svg");
+
+        opacity: 0.08;
+
+        z-index: 6;
+      }
+
+      .loaded .grain {
+        animation: grainMove 8s linear infinite;
+      }
+
+      /* =========================================
+     PARTICLES
+  ========================================= */
+
+      .particles {
+        position: absolute;
+        inset: 0;
+
+        z-index: 5;
+
+        pointer-events: none;
+      }
+
+      .particles span {
+        position: absolute;
+
+        width: 3px;
+        height: 3px;
+
+        border-radius: 50%;
+
+        background: rgba(255, 230, 180, 0.6);
+      }
+
+      .loaded .particles span {
+        animation: floatParticle linear infinite;
+      }
+
+      .particles span:nth-child(1) {
+        top: 80%;
+        left: 10%;
+        animation-duration: 14s;
+      }
+
+      .particles span:nth-child(2) {
+        top: 90%;
+        left: 30%;
+        animation-duration: 16s;
+      }
+
+      .particles span:nth-child(3) {
+        top: 85%;
+        left: 50%;
+        animation-duration: 18s;
+      }
+
+      .particles span:nth-child(4) {
+        top: 95%;
+        left: 70%;
+        animation-duration: 15s;
+      }
+
+      .particles span:nth-child(5) {
+        top: 88%;
+        left: 85%;
+        animation-duration: 17s;
+      }
+
+      /* =========================================
+     NAVBAR
+  ========================================= */
+
+      .navbar {
+        position: absolute;
+
+        top: 28px;
+        left: 50%;
+
+        transform: translateX(-50%);
+
+        width: calc(100% - 60px);
+        max-width: 1400px;
+
+        z-index: 20;
+      }
+
+      .nav-inner {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        padding: 18px 28px;
+
+        border-radius: 28px;
+
+        backdrop-filter: blur(20px);
+
+        background: rgba(255, 255, 255, 0.05);
+
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .logo {
+        color: white;
+
+        letter-spacing: 4px;
+
+        font-size: 0.9rem;
+
+        font-weight: 700;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 40px;
+      }
+
+      .nav-links a {
+        color: rgba(255, 255, 255, 0.72);
+
+        text-decoration: none;
+
+        font-size: 0.92rem;
+
+        transition: 0.4s;
+      }
+
+      .nav-links a:hover {
+        color: white;
+      }
+
+      /* =========================================
+     CONTENT
+  ========================================= */
+
+      .content {
+        position: relative;
+
+        z-index: 10;
+
+        width: 100%;
+        height: 100%;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        padding: 40px;
+      }
+
+      .text-wrap {
+        text-align: center;
+        max-width: 1100px;
+      }
+
+      /* =========================================
+     PRETEXT
+  ========================================= */
+
+      .pretext {
+        color: rgba(255, 255, 255, 0.5);
+
+        letter-spacing: 8px;
+
+        text-transform: uppercase;
+
+        font-size: 0.78rem;
+
+        margin-bottom: 28px;
+
+        opacity: 0;
+
+        transform: translateY(20px);
+      }
+
+      .loaded .pretext {
+        animation: textReveal 2s ease forwards;
+        animation-delay: 2s;
+      }
+
+      /* =========================================
+     TITLE
+  ========================================= */
+
+      .title {
+        font-family: "Cormorant Garamond", serif;
+
+        font-size: clamp(4rem, 11vw, 9rem);
+
+        line-height: 0.9;
+
+        font-weight: 600;
+
+        color: white;
+
+        letter-spacing: -4px;
+
+        opacity: 0;
+
+        transform: translateY(40px);
+      }
+
+      .loaded .title {
+        animation: titleReveal 3s ease forwards;
+        animation-delay: 6s;
+      }
+
+      .title span {
+        display: block;
+      }
+
+      /* =========================================
+     SUBTEXT
+  ========================================= */
+
+      .subtext {
+        margin-top: 34px;
+
+        font-size: 1.1rem;
+
+        color: rgba(255, 255, 255, 0.72);
+
+        line-height: 2;
+
+        opacity: 0;
+
+        transform: translateY(20px);
+      }
+
+      .loaded .subtext {
+        animation: textReveal 2s ease forwards;
+        animation-delay: 9s;
+      }
+
+      /* =========================================
+     CTA
+  ========================================= */
+
+      .cta {
+        margin-top: 50px;
+
+        display: inline-flex;
+        align-items: center;
+        gap: 16px;
+
+        padding: 18px 34px;
+
+        border-radius: 999px;
+
+        border: 1px solid rgba(196, 255, 162, 0.4);
+
+        color: white;
+
+        text-decoration: none;
+
+        letter-spacing: 2px;
+
+        font-size: 0.82rem;
+
+        text-transform: uppercase;
+
+        backdrop-filter: blur(10px);
+
+        background: rgba(255, 255, 255, 0.04);
+
+        opacity: 0;
+
+        transform: translateY(20px);
+
+        transition: 0.5s;
+      }
+
+      .loaded .cta {
+        animation: textReveal 2s ease forwards;
+        animation-delay: 11s;
+      }
+
+      .cta:hover {
+        background: rgba(181, 255, 149, 0.12);
+
+        transform: translateY(-3px);
+      }
+
+      /* =========================================
+     SCROLL
+  ========================================= */
+
+      .scroll {
+        position: absolute;
+
+        bottom: 40px;
+        left: 50%;
+
+        transform: translateX(-50%);
+
+        z-index: 20;
+
+        color: rgba(255, 255, 255, 0.5);
+
+        font-size: 0.8rem;
+
+        letter-spacing: 3px;
+      }
+
+      .loaded .scroll {
+        animation: scrollMove 2s ease-in-out infinite;
+      }
+
+      /* =========================================
+     ANIMATIONS
+  ========================================= */
+
+      @keyframes cityFade {
+        0% {
+          opacity: 1;
+
+          filter: grayscale(100%) brightness(0.45) contrast(1.05) blur(1px);
+        }
+
+        50% {
+          opacity: 1;
+
+          filter: grayscale(100%) brightness(0.18) blur(6px);
+        }
+
+        100% {
+          opacity: 0.15;
+
+          filter: grayscale(0%) brightness(0.15) blur(12px);
+        }
+      }
+
+      @keyframes natureReveal {
+        0% {
+          opacity: 0;
+
+          transform: scale(1.14);
+
+          filter: saturate(0.8) brightness(0.45) blur(14px);
+        }
+
+        40% {
+          opacity: 0.2;
+        }
+
+        70% {
+          opacity: 0.7;
+
+          filter: saturate(1) brightness(0.8) blur(4px);
+        }
+
+        100% {
+          opacity: 1;
+
+          transform: scale(1.03);
+
+          filter: saturate(1.15) brightness(0.95) blur(0px);
+        }
+      }
+
+      @keyframes lightRise {
+        0% {
+          opacity: 0;
+        }
+
+        40% {
+          opacity: 0.1;
+        }
+
+        100% {
+          opacity: 1;
+        }
+      }
+
+      @keyframes titleReveal {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes textReveal {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes breathing {
+        from {
+          transform: scale(1.03);
+        }
+
+        to {
+          transform: scale(1.06);
+        }
+      }
+
+      @keyframes slowMove {
+        from {
+          transform: scale(1.08) translateX(0);
+        }
+
+        to {
+          transform: scale(1.12) translateX(-20px);
+        }
+      }
+
+      @keyframes grainMove {
+        from {
+          transform: translate(0, 0);
+        }
+
+        to {
+          transform: translate(-10%, 10%);
+        }
+      }
+
+      @keyframes scrollMove {
+        0% {
+          transform: translate(-50%, 0);
+        }
+
+        50% {
+          transform: translate(-50%, 8px);
+        }
+
+        100% {
+          transform: translate(-50%, 0);
+        }
+      }
+
+      @keyframes floatParticle {
+        from {
+          transform: translateY(0);
+          opacity: 0;
+        }
+
+        20% {
+          opacity: 1;
+        }
+
+        to {
+          transform: translateY(-110vh);
+          opacity: 0;
+        }
+      }
+
+      /* =========================================
+     MOBILE
+  ========================================= */
+
+      @media (max-width: 900px) {
+        .nav-links {
+          display: none;
+        }
+
+        .title {
+          font-size: 4.5rem;
+        }
+
+        .subtext {
+          font-size: 1rem;
+          line-height: 1.8;
+        }
+      }
+    </style>
+    ```
+  </head>
+
+  <body class="loaded">
+    <!-- =========================================
+   HERO
+========================================= -->
+
+    <section class="hero">
+      <!-- CITY -->
+
+      <div class="city-layer"></div>
+
+      <!-- NATURE -->
+
+      <div class="nature-layer"></div>
+
+      <!-- DARK -->
+
+      <div class="dark-overlay"></div>
+
+      <!-- LIGHT -->
+
+      <div class="light-overlay"></div>
+
+      <!-- PARTICLES -->
+
+      <div class="particles">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+
+      <!-- GRAIN -->
+
+      <div class="grain"></div>
+
+      <!-- NAVBAR -->
+
+      <div class="navbar">
+        <div class="nav-inner">
+          <div class="logo">SIERRA BONITA</div>
+
+          <div class="nav-links">
+            <a href="#">Experiencia</a>
+            <a href="#">Cabañas</a>
+            <a href="#">Naturaleza</a>
+            <a href="#">Contacto</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONTENT -->
+
+      <div class="content">
+        <div class="text-wrap">
+          <div class="pretext">HAY OTRO RITMO</div>
+
+          <h1 class="title">
+            <span>Salí del</span>
+            <span>automático.</span>
+          </h1>
+
+          <div class="subtext">
+            Cambiá ruido por naturaleza.<br />
+            Pantallas por paisaje.<br />
+            Rutina por experiencias reales.
+          </div>
+
+          <a href="#" class="cta"> COMENZAR EXPERIENCIA → </a>
+        </div>
+      </div>
+
+      <!-- SCROLL -->
+
+      <div class="scroll">DESCUBRÍ</div>
+    </section>
+
+    <script>
+      /* =========================================
+   OPTIONAL ATMOSPHERIC MOUSE PARALLAX
+========================================= */
+
+      const hero = document.querySelector(".hero");
+
+      hero.addEventListener("mousemove", (e) => {
+        const x = (window.innerWidth / 2 - e.clientX) / 40;
+        const y = (window.innerHeight / 2 - e.clientY) / 40;
+
+        document.querySelector(".nature-layer").style.transform =
+          `scale(1.05) translate(${x}px, ${y}px)`;
+
+        document.querySelector(".city-layer").style.transform =
+          `scale(1.12) translate(${x * 0.4}px, ${y * 0.4}px)`;
+      });
+    </script>
+
+    <script src="js/scripts.js"></script>
+  </body>
+</html>
